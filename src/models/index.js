@@ -75,7 +75,7 @@ const RiskHistory = sequelize.define('RiskHistory', {
 
 User.belongsTo(Borrower, { foreignKey: 'borrowerId', as: 'borrower' });
 Borrower.hasOne(User, { foreignKey: 'borrowerId', as: 'user' });
-Borrower.belongsTo(User, { foreignKey: 'assignedAnalystId', as: 'analyst' });
+Borrower.belongsTo(User, { foreignKey: 'assignedAnalystId', as: 'analyst', constraints: false });
 Borrower.hasMany(Loan, { foreignKey: 'borrowerId', as: 'loans' });
 Loan.belongsTo(Borrower, { foreignKey: 'borrowerId', as: 'borrower' });
 Loan.hasMany(Payment, { foreignKey: 'loanId', as: 'payments' });

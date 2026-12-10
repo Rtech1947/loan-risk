@@ -8,7 +8,8 @@ async function start() {
     await sequelize.sync();
     app.listen(env.port, () => console.log(`Loan Risk API listening on port ${env.port}`));
   } catch (error) {
-    console.error('Unable to start server:', error.message);
+    console.error('Unable to start server:', error.stack || error.message);
+    if (error.sql) console.error('Failed SQL:', error.sql);
     process.exit(1);
   }
 }

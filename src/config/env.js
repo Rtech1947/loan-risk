@@ -4,11 +4,11 @@ module.exports = {
   port: Number(process.env.PORT || 3000),
   nodeEnv: process.env.NODE_ENV || 'development',
   db: {
-    host: process.env.DB_HOST || '127.0.0.1',
-    port: Number(process.env.DB_PORT || 3306),
+    host: process.env.DB_HOST || 'gateway01.ap-northeast-1.prod.aws.tidbcloud.com',
+    port: Number(process.env.DB_PORT || 4000),
     name: process.env.DB_NAME || 'loan_risk',
-    user: process.env.DB_USER || 'root',
-    password: process.env.DB_PASSWORD || 'Rtech@2027'
+    user: process.env.DB_USER || '2b6sXsDhFRhWQ6e.root',
+    password: process.env.DB_PASSWORD || ''
   },
   jwt: {
     secret: process.env.JWT_SECRET || 'development-only-change-me',

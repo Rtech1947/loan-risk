@@ -8,7 +8,8 @@ module.exports = {
     port: Number(process.env.DB_PORT || 4000),
     name: process.env.DB_NAME || 'loan_risk',
     user: process.env.DB_USER || '2b6sXsDhFRhWQ6e.root',
-    password: process.env.DB_PASSWORD || ''
+    password: process.env.DB_PASSWORD || '',
+    ssl: process.env.DB_SSL === 'true'
   },
   jwt: {
     secret: process.env.JWT_SECRET || 'development-only-change-me',

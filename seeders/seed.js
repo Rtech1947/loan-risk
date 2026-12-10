@@ -5,7 +5,11 @@ const { sequelize, User, Borrower, Loan, Payment, Transaction } = require('../sr
 
 async function ensureDatabase() {
   const connection = await mysql.createConnection({
-    host: env.db.host, port: env.db.port, user: env.db.user, password: env.db.password
+    host: env.db.host,
+    port: env.db.port,
+    user: env.db.user,
+    password: env.db.password,
+    ssl: env.db.ssl ? { minVersion: 'TLSv1.2' } : undefined
   });
   await connection.query(`CREATE DATABASE IF NOT EXISTS \`${env.db.name}\` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci`);
   await connection.end();

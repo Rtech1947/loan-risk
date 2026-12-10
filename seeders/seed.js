@@ -1,7 +1,9 @@
 const mysql = require('mysql2/promise');
 const bcrypt = require('bcryptjs');
 const env = require('../src/config/env');
-const { sequelize, User, Borrower, Loan, Payment, Transaction } = require('../src/models');
+const {
+  sequelize, User, Borrower, Loan, Payment, Transaction, RiskAlert, RiskHistory
+} = require('../src/models');
 
 async function ensureDatabase() {
   const connection = await mysql.createConnection({
@@ -17,7 +19,13 @@ async function ensureDatabase() {
 
 async function seed() {
   await ensureDatabase();
-  await sequelize.sync({ force: true });
+  await sequelize.sync();
+
+  const models = [User, Borrower, Loan, Payment, Transaction, RiskAlert, RiskHistory];
+  const rowCounts = await Promise.all(models.map(model => model.count()));
+  if (rowCounts.some(count => count > 0)) {
+    throw new Error('Refusing to seed a database that already contains data.');
+  }
 
   const analystPassword = await bcrypt.hash('Analyst@123', 10);
   const borrowerPassword = await bcrypt.hash('Borrower@123', 10);
